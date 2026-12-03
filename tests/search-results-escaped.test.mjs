@@ -19,9 +19,10 @@ const script = '(async function(){' + page.slice(start, page.lastIndexOf('})();'
 async function search(notes, query) {
   const handlers = {};
   const input = { addEventListener: (t, fn) => { handlers[t] = fn; } };
-  const results = { innerHTML: '', classList: { add() {}, remove() {} }, contains: () => false };
+  const results = { innerHTML: '', classList: { add() {}, remove() {} }, contains: () => false, addEventListener() {} };
+  const status = { textContent: '' };
   const document = {
-    getElementById: (id) => (id === 'searchInput' ? input : id === 'searchResults' ? results : null),
+    getElementById: (id) => (id === 'searchInput' ? input : id === 'searchResults' ? results : id === 'searchStatus' ? status : null),
     addEventListener() {},
   };
   const fetch = async () => ({ json: async () => notes });

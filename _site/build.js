@@ -312,6 +312,7 @@ ${NOTE_CSS}
                 <span class="search-icon">🔍</span>
                 <input type="text" class="search-input" placeholder="Search notes..." id="searchInput" aria-label="Search notes">
                 <div class="search-results" id="searchResults"></div>
+                <p class="sr-only" id="searchStatus" role="status"></p>
             </div>
         </div>
     </header>
@@ -344,6 +345,7 @@ ${NOTE_CSS}
         (function() {
             const input = document.getElementById('searchInput');
             const results = document.getElementById('searchResults');
+            const status = document.getElementById('searchStatus');
             let notes = [];
 
             function normalize(value) {
@@ -370,6 +372,8 @@ ${NOTE_CSS}
             }
 
             function renderResults(matches) {
+                status.textContent = !matches.length ? 'No matching notes'
+                    : matches.length + (matches.length === 1 ? ' note' : ' notes') + ' found';
                 if (!matches.length) {
                     results.innerHTML = '<div class="search-result"><div class="search-result-title">No matches yet</div><div class="search-result-excerpt">Try a topic, pattern, status, note type, or rabbit hole.</div></div>';
                     results.classList.add('active');
@@ -396,6 +400,7 @@ ${NOTE_CSS}
                 if (!query) {
                     results.classList.remove('active');
                     results.innerHTML = '';
+                    status.textContent = '';
                     return;
                 }
 
@@ -406,6 +411,47 @@ ${NOTE_CSS}
                 });
 
                 renderResults(matches);
+            });
+
+            // Escape closes the list from the box or from a result, leaving focus in the box.
+            function closeOnEscape(e) {
+                if (e.key !== 'Escape' || !results.classList.contains('active')) return;
+                results.classList.remove('active');
+                input.focus();
+            }
+            input.addEventListener('keydown', closeOnEscape);
+            results.addEventListener('keydown', closeOnEscape);
+
+            // Down from the box enters the list; Up/Down step through results; Up from the first returns to the box.
+            function moveWithArrows(e) {
+                if ((e.key !== 'ArrowDown' && e.key !== 'ArrowUp') || !results.classList.contains('active')) return;
+                const links = [...results.querySelectorAll('a.search-result')];
+                if (!links.length) return;
+                const at = links.indexOf(document.activeElement);
+                if (at < 0 && e.key === 'ArrowUp') return;
+                const next = e.key === 'ArrowDown' ? Math.min(at + 1, links.length - 1) : at - 1;
+                e.preventDefault();
+                (next < 0 ? input : links[next]).focus();
+            }
+            input.addEventListener('keydown', moveWithArrows);
+            results.addEventListener('keydown', moveWithArrows);
+
+            // Enter in the box opens the top result, the same as clicking it.
+            input.addEventListener('keydown', function(e) {
+                if (e.key !== 'Enter' || !results.classList.contains('active')) return;
+                const first = results.querySelectorAll('a.search-result')[0];
+                if (!first) return;
+                e.preventDefault();
+                first.click();
+            });
+
+            // "/" anywhere jumps to the search box, unless you're already typing in a field.
+            document.addEventListener('keydown', function(e) {
+                if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;
+                const t = e.target || {};
+                if (t === input || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable) return;
+                e.preventDefault();
+                input.focus();
             });
 
             document.addEventListener('click', function(e) {
