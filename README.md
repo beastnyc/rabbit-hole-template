@@ -15,6 +15,8 @@ It gives you:
 
 ## Quick Start
 
+You need Node.js 20.19+ or 22.12+ (what Vite 8 requires). `.nvmrc` says 20, so with nvm, `nvm install` fetches the latest 20.x.
+
 ```bash
 npm install
 npm run build
