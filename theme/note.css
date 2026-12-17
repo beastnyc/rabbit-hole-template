@@ -745,6 +745,23 @@ body {
         font-size: 24px;
         padding-right: 42px;
     }
+
+    /* Links inside a sentence: a 44px-tall tap area on phones. Inline
+       padding grows the hit box without moving any line. */
+    .note-body p a,
+    .note-body > :is(ul, ol) a {
+        padding: .8rem 0;
+    }
+
+    /* The padded box would draw the focus ring across neighbouring lines,
+       so focus shows as a tint on the text itself. */
+    .note-body p a:focus-visible,
+    .note-body > :is(ul, ol) a:focus-visible {
+        outline: 0;
+        background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+        background-clip: content-box;
+        border-bottom-color: var(--accent-primary);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
