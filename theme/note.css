@@ -762,6 +762,24 @@ body {
         background-clip: content-box;
         border-bottom-color: var(--accent-primary);
     }
+
+    /* "Linked from" rows: spaced so each link gets a ~44px tap area that
+       never reaches the next row. Inline padding keeps the text in place. */
+    .note-body .note-backlinks li {
+        margin: 0;
+        padding: 10px 0;
+    }
+
+    .note-body .note-backlinks a {
+        padding: .75rem 0;
+    }
+
+    .note-body .note-backlinks a:focus-visible {
+        outline: 0;
+        background: color-mix(in srgb, var(--accent-primary) 22%, transparent);
+        background-clip: content-box;
+        border-bottom-color: var(--accent-primary);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
