@@ -10,6 +10,8 @@
     --text-muted: #6b7280;
     --accent-primary: #ff6b35;
     --accent-secondary: #f7931e;
+    /* Link/label text: a deeper orange so it reads at 4.5:1 on light panels. */
+    --accent-text: #b93a0b;
     --border-color: rgba(15, 23, 42, 0.08);
     --panel-gap: 0px;
     --panel-radius: 8px;
@@ -31,6 +33,7 @@
     --text-muted: #8b949e;
     --accent-primary: #ff6b35;
     --accent-secondary: #f7931e;
+    --accent-text: #ff6b35;
     --border-color: rgba(240, 246, 252, 0.08);
     --panel-shadow: 0 24px 54px rgba(8, 9, 12, 0.55);
 }
@@ -293,7 +296,7 @@ body {
 .trail-chip:hover,
 .trail-chip.active {
     border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    color: var(--accent-text);
 }
 
 .trail-separator {
@@ -493,13 +496,13 @@ body {
 }
 
 .note-content a {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: underline;
     cursor: pointer;
 }
 
 .note-content a:hover {
-    color: var(--accent-secondary);
+    color: var(--accent-text);
     text-decoration: none;
 }
 
@@ -599,7 +602,7 @@ body {
 }
 
 .note-link {
-    color: var(--accent-primary);
+    color: var(--accent-text);
     text-decoration: none;
     cursor: pointer;
     border-bottom: 1px solid transparent;
