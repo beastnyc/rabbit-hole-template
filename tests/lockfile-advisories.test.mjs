@@ -18,6 +18,7 @@ const cmp = (a, b) => {
 
 // package: list of [major, first safe version in that major]
 const floors = {
+  'js-yaml': [[3, '3.15.3'], [4, '4.3.3']],
   vite: [[8, '8.3.7']],
 };
 
